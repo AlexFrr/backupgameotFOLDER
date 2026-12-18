@@ -56,7 +56,6 @@ function createWindow() {
   });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('before-input-event', (e, input) => {
-    if (input.type === 'keyDown' && input.key === 'F12') win.webContents.toggleDevTools();
     if (input.type === 'keyDown' && input.key === 'F5') win.webContents.reload();
   });
 }

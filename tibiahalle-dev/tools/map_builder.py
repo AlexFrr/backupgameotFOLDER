@@ -66,7 +66,8 @@ def place_walls():
         elif N: kind = 'vertical'
         else: kind = 'pole'
         d = DOORS.get((x, y))
-        if d == 'door' and kind in ('horizontal', 'vertical'): sid = b[kind]['doors'].get(('normal', 'true'))
+        if d == 'door' and kind in ('horizontal', 'vertical'):
+            sid = b[kind]['doors'].get(('normal', 'false')); add(x, y, sid); EXTRA.setdefault((x, y, len(M[(x, y)]) - 1), {})['ad'] = 1; continue  # Tür: zu, geht beim Durchlaufen auf
         elif d == 'window' and kind in ('horizontal', 'vertical') and b[kind]['window']: sid = b[kind]['window']
         else: sid = b[kind]['items'][0]
         add(x, y, sid)
