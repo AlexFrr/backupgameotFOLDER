@@ -161,7 +161,7 @@ for y in range(Y0 + 8, BY1 - 2, 6):
     add(X0 + 36, y, 1515); add(X0 + 44, y, 1515)  # Marmorsäulen
 add(X0 + 37, Y0 + 6, 1448); add(X0 + 43, Y0 + 6, 1448)  # Engelstatuen
 add(X0 + 40, Y0 + 5, 1444, 'Tibia Arcade – have fun!')  # Heldenstatue
-for y in range(Y0 + 9, BY1, 6): add(HALL_W + 1, y, 2104); add(HALL_E - 1, y, 2106)
+for y in range(Y0 + 11, BY1 - 2, 6): add(HALL_W + 1, y, 2104); add(HALL_E - 1, y, 2104)  # Pflanzen mittig zwischen den Säulen
 
 # ---- Raum Ludo (oben links) ----
 R_LUDO = (BX0 + 1, BY0 + 1, HALL_W - 1, MIDY - 1)
@@ -175,9 +175,11 @@ MOD = lambda a: 400000 + a
 SL = lambda sx, sy: (sx - 33066 + lx, sy - 32847 + ly)
 CXL, CYL = SL(33072, 32853)
 for k, (lane, cake) in enumerate([([(-3, 0), (-2, 0), (-1, 0)], 37365), ([(0, -3), (0, -2), (0, -1)], 37371), ([(1, 0), (2, 0), (3, 0)], 37369), ([(0, 1), (0, 2), (0, 3)], 37368)]):
-    for (ax, ay) in lane: add(CXL + ax, CYL + ay, MOD(cake))
-for (ax, ay) in [(-4, 0), (1, -4)]: add(CXL + ax, CYL + ay, MOD(37363))  # roter Drache (Teppich)
-for (ax, ay) in [(-5, -2), (-5, 0), (5, -2), (4, 1), (2, 3), (-1, -5), (3, -5)]: add(CXL + ax, CYL + ay, MOD(37423))  # Ballontrauben
+    for (ax, ay) in lane:
+        t_ = M.get((CXL + ax, CYL + ay), []); M[(CXL + ax, CYL + ay)] = [i for i in t_ if i not in (26337, 7501)]  # gelbe Stoffbahn weg, sonst liegt sie über der Torte
+        add(CXL + ax, CYL + ay, MOD(cake))
+for (ax, ay), dem in [((-4, -1), 37363), ((1, -4), 990003), ((4, 1), 990002), ((-1, 4), 990001)]: add(CXL + ax, CYL + ay, MOD(dem))  # Dämonen-Teppich in Spielerfarbe auf jedem Startfeld
+for (ax, ay) in [(-5, -2), (-5, 0), (5, -2), (5, 2), (2, 3), (-1, -5), (3, -5)]: add(CXL + ax, CYL + ay, MOD(37423))  # Ballontrauben
 for (ax, ay) in [(-2, 1), (0, -1), (3, -4)]: add(CXL + ax, CYL + ay, MOD(10339))  # Schneemann
 for (ax, ay) in [(-4, 3), (-3, 4), (-4, 4)]: add(CXL + ax, CYL + ay, 2112)  # Teddys auf den Geschenk-Stapeln
 # Holzrahmen (Geländer) wie im alten Ludo-Raum, Eingang rechts
@@ -235,7 +237,7 @@ card_table('schwimmen', R_LOUNGE[2] - 7, R_LOUNGE[1] + 3, GREEN)
 card_table('blackjack', R_LOUNGE[2] - 7, R_LOUNGE[1] + 11, BROWN)
 # Bar + Sofas
 for x in range(R_LOUNGE[2] - 6, R_LOUNGE[2] + 1): add(x, R_LOUNGE[3] - 2, 1617)
-for x in range(R_LOUNGE[0] + 1, R_LOUNGE[0] + 4): add(x, R_LOUNGE[3] - 1, 1702)
+for x0_ in (R_LOUNGE[0] + 1, R_LOUNGE[0] + 4): add(x0_, R_LOUNGE[3] - 1, 1702); add(x0_ + 1, R_LOUNGE[3] - 1, 1703)  # Couch = linke + rechte Hälfte
 add(R_LOUNGE[0] + 1, R_LOUNGE[1] + 1, 4014); add(R_LOUNGE[2] - 1, R_LOUNGE[1] + 1, 4014)
 carpet(ux - 3, uy - 3, ux + 6, uy + 5, list(range(5569, 5578)))
 

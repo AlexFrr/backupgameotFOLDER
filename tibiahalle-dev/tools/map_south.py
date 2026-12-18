@@ -182,3 +182,18 @@ for x in range(PX(43), CG[0]): ground(x, PY(131), 724)
 # Wegweiser
 sign(PX(37), PY(87), 'West: Casino\nEast: Quiz show')
 sign(PX(43), PY(101), 'West: Maze\nEast: Race track & Snake arena')
+
+# ---------------- Duell-Garten (Nord-Ost, alter Fußballplatz) ----------------
+DG = R(78, 6, 99, 44); NOTREE.append(DG)
+DA = R(81, 8, 96, 20)  # Duell-Arena
+fill(DA[0] - 1, DA[1] - 1, DA[2] + 1, DA[3] + 1, 231)
+wall_rect(DA[0] - 1, DA[1] - 1, DA[2] + 1, DA[3] + 1, 'stone wall')
+DOORS[(PX(88), DA[3] + 1)] = 'door'
+for (x, y) in [(DA[0] + 1, DA[1] + 1), (DA[2] - 1, DA[1] + 1), (DA[0] + 1, DA[3] - 1), (DA[2] - 1, DA[3] - 1)]: add(x, y, 1515)
+for x in range(DA[0] + 3, DA[2] - 2, 3): add(x, DA[1], 2104)
+card_table('duel', PX(87), PY(24), list(range(1794, 1803)))
+L['duel']['spots'] = [[PX(84), PY(14)], [PX(93), PY(14)]]; L['duel']['arena'] = list(DA); L['duel']['spawn'] = [PX(88), PY(22)]
+card_table('hangman', PX(87), PY(34), GREEN)
+sign(PX(85), PY(22), 'Tibia Duel: sit at the table (right-click), pick your spell each round. Practice against a bot with "+ Bot".')
+sign(PX(85), PY(38), 'Hangman: guess the Tibia word letter by letter!')
+for y in range(PY(21), PY(51)): ground(PX(90), y, 724)
