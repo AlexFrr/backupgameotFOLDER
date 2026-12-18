@@ -23,5 +23,6 @@ async def main():
         mv = await h.evaluate("() => { const g=window._host.games.find(g=>g.id==='reversi'); const a=g.area; for(let y=a[1];y<=a[3];y++)for(let x=a[0];x<=a[2];x++) if (g.flipsFor(window._host,x,y,'b').length) return [x,y]; }")
         await place('b', *mv); print('after b', mv, await board())
         await h.wait_for_timeout(500); print('banner', await h.evaluate("() => document.getElementById('turnBanner').textContent"))
+        await h.locator('#view').screenshot(path='/home/claude/shots/rev_hint.png'); print('moves', await h.evaluate("() => window._client.world.settings.reversiTurn.moves"))
         print(errs); await b.close()
 asyncio.run(main())
