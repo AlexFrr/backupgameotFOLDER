@@ -24,10 +24,9 @@ card_table('poker', PX(23), PY(81), GREEN)
 for x in range(PX(20), PX(29)): add(x, PY(97), 1617)
 for x in (PX(20), PX(24), PX(28)): add(x, PY(98), 1778)
 for (x, y) in [(CA[0] + 1, CA[1] + 1), (CA[2] - 1, CA[1] + 1), (CA[0] + 1, CA[3] - 1)]: add(x, y, 2101)
-add(PX(19), PY(91), 1444, 'The Casino – Kniffel, Battleship & Poker. Right-click a table to sit down.')
-carpet(PX(17), PY(88), PX(31), PY(94), list(range(1794, 1803)))
-for x in (PX(18), PX(30)):
-    for y in (PY(89), PY(93)): add(x, y, 1515)
+add(PX(15), PY(77) + 1, 1444, 'The Casino – Kniffel, Battleship, Poker, Skip-Bo & Phase 10. Right-click a table to sit down.')
+card_table('skipbo', PX(19), PY(90), list(range(5569, 5578)))
+card_table('phase10', PX(27), PY(90), BROWN)
 L['casino'] = CA
 
 # ---------------- Quiz-Halle ----------------

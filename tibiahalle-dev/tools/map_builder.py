@@ -170,6 +170,16 @@ LUDO_SRC = (33066, 32847, 33078, 32858)
 lx, ly = X0 + 14, Y0 + 9
 d = stamp(*LUDO_SRC, lx, ly, 9067, keep=lambda sid, n: not re.search(r'railing', n) and sid not in (26378, 26379, 26380, 26381), keep_ground=lambda g: g in (406, 3169, 9067) or g >= 25000)
 L['ludo'] = {'d': d}
+# Deko wie auf dem alten Screenshot – neuere Tibia-Grafiken (kommen aus dem installierten Tibia-Client, ID = 400000 + Appearance-ID)
+MOD = lambda a: 400000 + a
+SL = lambda sx, sy: (sx - 33066 + lx, sy - 32847 + ly)
+CXL, CYL = SL(33072, 32853)
+for k, (lane, cake) in enumerate([([(-3, 0), (-2, 0), (-1, 0)], 37365), ([(0, -3), (0, -2), (0, -1)], 37371), ([(1, 0), (2, 0), (3, 0)], 37369), ([(0, 1), (0, 2), (0, 3)], 37368)]):
+    for (ax, ay) in lane: add(CXL + ax, CYL + ay, MOD(cake))
+for (ax, ay) in [(-4, 0), (1, -4)]: add(CXL + ax, CYL + ay, MOD(37363))  # roter Drache (Teppich)
+for (ax, ay) in [(-5, -2), (-5, 0), (5, -2), (4, 1), (2, 3), (-1, -5), (3, -5)]: add(CXL + ax, CYL + ay, MOD(37423))  # Ballontrauben
+for (ax, ay) in [(-2, 1), (0, -1), (3, -4)]: add(CXL + ax, CYL + ay, MOD(10339))  # Schneemann
+for (ax, ay) in [(-4, 3), (-3, 4), (-4, 4)]: add(CXL + ax, CYL + ay, 2112)  # Teddys auf den Geschenk-Stapeln
 # Holzrahmen (Geländer) wie im alten Ludo-Raum, Eingang rechts
 FX0_, FY0_, FX1_, FY1_ = lx - 3, ly - 2, lx + 15, ly + 13
 for x in range(FX0_, FX1_ + 1):
@@ -362,7 +372,7 @@ for (x, y), t in M.items():
     if not (X0 <= x < X0 + W and Y0 <= y < Y0 + H): continue
     out = []
     for k, sid in enumerate(t):
-        cid = s2c.get(sid)
+        cid = sid if sid >= 400000 else s2c.get(sid)
         if not cid: continue
         e = EXTRA.get((x, y, k))
         out.append({'id': cid, **e} if e else cid)
