@@ -1,6 +1,8 @@
 // Startprogramm der exe: sucht Updates, lädt dann das Spiel (Spielcode ist updatebar, dieses Startprogramm nicht)
 const { app, BrowserWindow, Menu, shell } = require('electron');
 const path = require('path'); const fs = require('fs');
+// Linux (e.g. Mint 22 / Ubuntu 24.04 restrict the Chromium sandbox) – without this the window never opens
+if (process.platform === 'linux') { app.commandLine.appendSwitch('no-sandbox'); app.disableHardwareAcceleration && 0; }
 
 const REPO = 'AlexFrr/tibiahalle', BRANCH = 'main';
 const BUNDLED = path.join(__dirname, 'game');

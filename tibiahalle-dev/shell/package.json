@@ -4,7 +4,10 @@
  "version": "1.0.25",
  "description": "Tibia Arcade",
  "main": "bootstrap.js",
- "author": "Alex",
+ "author": {
+  "name": "Alex",
+  "email": "alex@tibiahalle.local"
+ },
  "license": "UNLICENSED",
  "dependencies": {
   "adm-zip": "^0.5.16",
@@ -42,6 +45,12 @@
   "linux": {
    "target": [
     {
+     "target": "deb",
+     "arch": [
+      "x64"
+     ]
+    },
+    {
      "target": "AppImage",
      "arch": [
       "x64"
@@ -49,10 +58,29 @@
     }
    ],
    "category": "Game",
-   "artifactName": "TibiaHalle.AppImage"
+   "maintainer": "Alex <alex@tibiahalle.local>",
+   "executableArgs": [
+    "--no-sandbox"
+   ],
+   "synopsis": "Tibia Arcade"
   },
   "appImage": {
    "artifactName": "TibiaHalle.AppImage"
+  },
+  "deb": {
+   "artifactName": "tibiahalle_amd64.deb",
+   "depends": [
+    "libgtk-3-0",
+    "libnotify4",
+    "libnss3",
+    "libxss1",
+    "libxtst6",
+    "xdg-utils",
+    "libatspi2.0-0",
+    "libuuid1",
+    "libsecret-1-0"
+   ]
   }
- }
+ },
+ "homepage": "https://github.com/AlexFrr/tibiahalle"
 }
