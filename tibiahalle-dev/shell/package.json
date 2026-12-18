@@ -1,10 +1,58 @@
 {
-  "name": "tibiahalle",
+ "name": "tibiahalle",
+ "productName": "TibiaHalle",
+ "version": "1.0.25",
+ "description": "Tibia Arcade",
+ "main": "bootstrap.js",
+ "author": "Alex",
+ "license": "UNLICENSED",
+ "dependencies": {
+  "adm-zip": "^0.5.16",
+  "ws": "^8.18.0"
+ },
+ "build": {
+  "appId": "de.alex.tibiahalle",
   "productName": "TibiaHalle",
-  "version": "1.0.0",
-  "description": "Tibia Spielehalle",
-  "main": "bootstrap.js",
-  "author": "Alex",
-  "license": "UNLICENSED",
-  "dependencies": { "adm-zip": "^0.5.16", "ws": "^8.18.0" }
+  "asar": true,
+  "asarUnpack": [],
+  "files": [
+   "bootstrap.js",
+   "game/**/*",
+   "data/**/*",
+   "package.json"
+  ],
+  "win": {
+   "target": [
+    {
+     "target": "portable",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "signAndEditExecutable": false
+  },
+  "portable": {
+   "artifactName": "TibiaHalle.exe"
+  },
+  "electronVersion": "33.4.11",
+  "directories": {
+   "output": "dist"
+  },
+  "linux": {
+   "target": [
+    {
+     "target": "AppImage",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "category": "Game",
+   "artifactName": "TibiaHalle.AppImage"
+  },
+  "appImage": {
+   "artifactName": "TibiaHalle.AppImage"
+  }
+ }
 }
