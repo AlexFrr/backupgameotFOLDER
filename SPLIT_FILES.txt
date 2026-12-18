@@ -1,0 +1,6 @@
+./virtualbox-7.2_7.2.16-174877~Ubuntu~jammy_amd64 (1).deb
+./otclientv8-master/data/things/1098/Tibia.spr
+./1077/Tibia.spr
+./tfs backup/data/__world/map.otbm
+./tfs backup/data/world/forgotten.otbm
+./tfs backup/tfs1-2/data/world/map.otbm
