@@ -196,4 +196,6 @@ L['duel']['spots'] = [[PX(84), PY(14)], [PX(93), PY(14)]]; L['duel']['arena'] = 
 card_table('hangman', PX(87), PY(34), GREEN)
 sign(PX(85), PY(22), 'Tibia Duel: sit at the table (right-click), pick your spell each round. Practice against a bot with "+ Bot".')
 sign(PX(85), PY(38), 'Hangman: guess the Tibia word letter by letter!')
+card_table('rps', PX(81), PY(40), BROWN)
+sign(PX(79), PY(38), 'Rock Paper Scissors: sit down, first to 3 wins. Play against a bot with "+ Bot".')
 for y in range(PY(21), PY(51)): ground(PX(90), y, 724)

@@ -180,7 +180,7 @@ for k, (lane, cake) in enumerate([([(-3, 0), (-2, 0), (-1, 0)], 37365), ([(0, -3
         add(CXL + ax, CYL + ay, MOD(cake))
 for (ax, ay), dem in [((-4, -1), 37363), ((1, -4), 990003), ((4, 1), 990002), ((-1, 4), 990001)]: add(CXL + ax, CYL + ay, MOD(dem))  # Dämonen-Teppich in Spielerfarbe auf jedem Startfeld
 for (ax, ay) in [(-5, -2), (-5, 0), (5, -2), (5, 2), (2, 3), (-1, -5), (3, -5)]: add(CXL + ax, CYL + ay, MOD(37423))  # Ballontrauben
-for (ax, ay) in [(-2, 1), (0, -1), (3, -4)]: add(CXL + ax, CYL + ay, MOD(10339))  # Schneemann
+for (ax, ay) in [(6, -7), (7, -7), (8, -7)]: add(CXL + ax, CYL + ay, MOD(10339))  # Schneemann (oben rechts, nicht auf dem Brett)
 for (ax, ay) in [(-4, 3), (-3, 4), (-4, 4)]: add(CXL + ax, CYL + ay, 2112)  # Teddys auf den Geschenk-Stapeln
 # Holzrahmen (Geländer) wie im alten Ludo-Raum, Eingang rechts
 FX0_, FY0_, FX1_, FY1_ = lx - 3, ly - 2, lx + 15, ly + 13
@@ -249,7 +249,8 @@ fill(*plaza, 724)
 fx, fy = ENT[0], Y0 + 57
 add(fx, fy, 1360); add(fx + 1, fy, 1361); add(fx, fy + 1, 1362); add(fx + 1, fy + 1, 1363)
 for (x, y) in [(plaza[0], plaza[1]), (plaza[2], plaza[1]), (plaza[0], plaza[3]), (plaza[2], plaza[3]), (ENT[0] - 3, BY1 + 2), (ENT[0] + 3, BY1 + 2)]: add(x, y, 1479)
-for x in (plaza[0] + 2, plaza[2] - 2): add(x, plaza[1] + 5, 1662)
+for x in (plaza[0] + 1, plaza[2] - 3): add(x, plaza[1] + 4, 1662); add(x + 1, plaza[1] + 4, 1663); add(x - 0, plaza[1] + 6, 1662); add(x + 1, plaza[1] + 6, 1663)  # Bänke (2-teilig)
+for x in (plaza[0] + 3, plaza[2] - 3): add(x, plaza[1] + 2, 2767); add(x, plaza[3] - 2, 2767)  # Büsche
 add(ENT[0] - 3, Y0 + 69, 1438, 'Tibia Arcade\n^ Games inside\n> Football\nv Casino, Quiz, Fishing, Maze, Race, Snake, Prop Hunt')
 L['spawn'] = [ENT[0], Y0 + 64]
 # Fußballplatz (rechts draußen) aus dem alten Stadion
