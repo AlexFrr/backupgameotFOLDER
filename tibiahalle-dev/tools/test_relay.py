@@ -18,5 +18,10 @@ async def main():
         print('guest walk', s0, s1, 'host sees', hv)
         await g.evaluate("() => window._client.send({r:'say',text:'hello from relay'})"); await h.wait_for_timeout(1500)
         print('host chat has msg', await h.evaluate("() => document.getElementById('console').textContent.includes('hello from relay')"))
+        await h.evaluate("() => { for (const c of ['r','b','g','y']) window._client.send({r:'say',text:'/ludo seat '+({r:'red',b:'blue',g:'green',y:'yellow'})[c]+' bot'}); }")
+        await h.wait_for_timeout(25000)
+        Q = "() => { const o=[]; for (const [k,t] of window._client.world.tiles) for (const i of t) if (i.tag&&i.tag.zone==='ludo'&&i.tag.color) o.push(i.u+'@'+k); return o.sort().join(' '); }"
+        a = await h.evaluate(Q); bb = await g.evaluate(Q); print('ludo same on both:', a == bb, len(a))
+        await g.evaluate("() => window._resync()"); await g.wait_for_timeout(3000); print('after resync same:', await h.evaluate(Q) == await g.evaluate(Q))
         print('ERR', errs); await b.close()
 asyncio.run(main())
